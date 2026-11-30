@@ -56,19 +56,23 @@ class TerseDecompress {
     private String inputFileName = null;
     private String outputFileName = null;
     private boolean isHelpRequested = false;
+    private boolean hasExtraArguments = false;
     private boolean textMode = true;
     private boolean gzipMode = false;
 	
-	private void printUsageAndExit() {
+	private void printUsageAndExit(int exitStatus) {
 		System.out.println(DetailedHelp);
 		System.out.println(versionString);
-        System.exit(0);
+        System.exit(exitStatus);
 	}	
 	
     private void process (String args[]) throws Exception {
         parseArgs(args);
-    	if (args.length == 0 || inputFileName == null || isHelpRequested == true) {
-            printUsageAndExit();
+        if (hasExtraArguments || (inputFileName == null && !isHelpRequested)) {
+            printUsageAndExit(1);
+        }
+        if (isHelpRequested) {
+            printUsageAndExit(0);
         }
         System.out.println(
                 "Decompressing input file '" + inputFileName + "' to output file '" + outputFileName + "'");
@@ -107,7 +111,7 @@ class TerseDecompress {
             }
             else // we have more args than we know what to do with
             {
-                isHelpRequested = true;
+                hasExtraArguments = true;
             }
         }
         if (outputFileName != null) {

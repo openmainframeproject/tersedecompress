@@ -70,6 +70,20 @@ public class CliTest {
         }
     }
 
+    @Test public void invalidUsageReturnsFailure() throws Exception {
+        assertEquals(1, run().exitValue());
+        assertEquals(1, run("-b").exitValue());
+        assertEquals(1, run("input", "output", "extra").exitValue());
+        assertEquals(1, run("-h", "input", "output", "extra").exitValue());
+    }
+
+    @Test public void helpAndVersionReturnSuccess() throws Exception {
+        for (String option : List.of("-h", "--help", "-v", "--version")) {
+            assertEquals(option, 0, run(option).exitValue());
+        }
+        assertEquals(0, run("-h", "input").exitValue());
+    }
+
     @Test public void missingInputPreservesExistingOutput() throws Exception {
         Path output = temporary.newFile().toPath();
         byte[] original = {1, 2, 3};

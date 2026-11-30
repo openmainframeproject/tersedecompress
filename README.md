@@ -76,11 +76,8 @@ the output file explicitly.
 
 | Status | Meaning |
 |---|---|
-| 0 | Success, or help or version printed |
-| 1 | Error: the input can't be read, the output can't be written, the input is not a valid TERSE file, or a data set input has no output name |
-
-With no arguments, Java prints usage and exits 0, while C++ prints an error
-and exits 1.
+| 0 | Success, or help or version requested |
+| 1 | Error: the input file name is missing, there are too many arguments, the input can't be read, the output can't be written, the input is not a valid TERSE file, or a data set input has no output name |
 
 ### Examples
 
