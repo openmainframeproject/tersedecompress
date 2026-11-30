@@ -161,7 +161,7 @@ jobs:
       working-directory: dist
       run: sha256sum * > "tersedecompress-${TAG#release_}.sha256"
     - name: Sign build provenance
-      uses: actions/attest-build-provenance@v2
+      uses: actions/attest-build-provenance@v4
       with:
         subject-path: dist/*
     - name: Create draft release
