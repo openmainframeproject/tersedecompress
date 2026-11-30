@@ -18,7 +18,7 @@ jobs:
   java:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         submodules: true
     - uses: actions/setup-java@v4
@@ -54,7 +54,7 @@ jobs:
   cpp-linux:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         submodules: true
     - name: Install build dependencies
@@ -106,7 +106,7 @@ jobs:
   cpp-macos:
     runs-on: macos-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Build
       working-directory: cpp
       run: make
