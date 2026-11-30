@@ -75,7 +75,7 @@
 			<plugin>
 				<groupId>com.github.spotbugs</groupId>
 				<artifactId>spotbugs-maven-plugin</artifactId>
-				<version>4.9.3.1</version>
+				<version>4.10.5.0</version>
 				<configuration>
 					<!-- Best-effort: report findings but never fail the build -->
 					<failOnError>false</failOnError>
